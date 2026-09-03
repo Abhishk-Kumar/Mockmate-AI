@@ -1,0 +1,11 @@
+{
+    "title":"Json schema",
+    "type": "object",
+    "description":"A json schema for validating the input of a function that takes a string as an argument and returns a string.",
+    "properties":{
+        "name":"string",
+        "age":"integer"
+
+    },
+    "required":["name"]
+}

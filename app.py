@@ -4,6 +4,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 import os
 from dotenv import load_dotenv
 import streamlit as st
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
@@ -39,6 +40,13 @@ model=ChatGroq(model="llama-3.3-70b-versatile", api_key=os.getenv("GROQ_API_KEY"
 #App fields
 
 st.title("AI Interviewer Bot : Xon ")
+
+# Building Schema for  structured design in pydantic 
+# class InterviewResponse(BaseModel):
+#     feedback: str = Field(description="Overall feedback for candidate's performance")
+#     pros:list[str]= Field(description="List of strengths observed during the interview")
+#     cons:list[str]= Field(description="List of weaknesses observed during the interview")
+
 
 # phase 0 setup code 
 
@@ -94,6 +102,7 @@ elif st.session_state.phase == 6:
     for i in range(5):
         st.markdown(f"**Q{i+1}:** {st.session_state.questions[i]}")
         st.markdown(f"**Your answer:** {st.session_state.answers[i]}")
+        # st.markdown(f"feedback for")
         st.divider()
 
     if not st.session_state.feedback:
